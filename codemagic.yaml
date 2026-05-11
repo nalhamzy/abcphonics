@@ -1,0 +1,119 @@
+# codemagic.yaml — ABC Phonics: Letter Sounds
+# SPEC §14 Build & Release Plan.
+# Bootstrap pattern: v1.0.0–1.0.4 manual upload; v1.0.5+ auto-publish.
+#
+# Required Codemagic environment groups:
+#   ios_credentials   — APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_ISSUER_ID,
+#                       APP_STORE_CONNECT_PRIVATE_KEY, CERTIFICATE_PRIVATE_KEY
+#   android_keystore  — CM_KEYSTORE (base64), CM_KEYSTORE_PASSWORD, CM_KEY_ALIAS,
+#                       CM_KEY_PASSWORD
+
+workflows:
+
+  # ---------------------------------------------------------------------------
+  # iOS — builds IPA for TestFlight / App Store
+  # ---------------------------------------------------------------------------
+  ios-release:
+    name: iOS Release
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    environment:
+      flutter: 3.41.1
+      xcode: latest
+      cocoapods: default
+      groups:
+        - ios_credentials
+      vars:
+        BUNDLE_ID: com.idealai.abcphonics
+        APP_STORE_APP_ID: PLACEHOLDER_ASC_APP_ID  # console-operator fills this
+
+    scripts:
+      - name: Set version from tag
+        script: |
+          if [[ -n "$CM_TAG" ]]; then
+            VERSION=$(echo "$CM_TAG" | sed 's/v//')
+            BUILD=$(echo "$CM_BUILD_NUMBER")
+            flutter pub get
+            # Set version in pubspec is done via FVM or manual bump before tag.
+          fi
+
+      - name: Flutter pub get
+        script: flutter pub get
+
+      - name: Flutter analyze
+        script: flutter analyze --no-fatal-infos
+
+      - name: Flutter test
+        script: flutter test
+
+      - name: Build IPA
+        script: |
+          flutter build ipa \
+            --release \
+            --export-options-plist=/Users/builder/export_options.plist
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      # Auto-publish activates at v1.0.5+ per SPEC §14.
+      # For v1.0.0–1.0.4: download artifact and upload manually via ASC.
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true
+        # submit_to_app_store: false  # uncomment when ready for production
+
+  # ---------------------------------------------------------------------------
+  # Android — builds AAB for Google Play
+  # ---------------------------------------------------------------------------
+  android-release:
+    name: Android Release
+    max_build_duration: 60
+    instance_type: linux_x2
+
+    environment:
+      flutter: 3.41.1
+      groups:
+        - android_keystore
+      vars:
+        PACKAGE_NAME: com.idealai.abcphonics
+
+    scripts:
+      - name: Flutter pub get
+        script: flutter pub get
+
+      - name: Flutter analyze
+        script: flutter analyze --no-fatal-infos
+
+      - name: Flutter test
+        script: flutter test
+
+      - name: Set up keystore
+        script: |
+          echo "$CM_KEYSTORE" | base64 --decode > $CM_BUILD_DIR/abcphonics-upload.jks
+          cat >> "$CM_BUILD_DIR/android/key.properties" << EOF
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyPassword=$CM_KEY_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          storeFile=$CM_BUILD_DIR/abcphonics-upload.jks
+          EOF
+
+      - name: Build AAB
+        script: |
+          flutter build appbundle \
+            --release
+
+    artifacts:
+      - build/app/outputs/bundle/release/*.aab
+      - build/app/outputs/mapping/release/mapping.txt
+
+    publishing:
+      # Auto-publish activates at v1.0.5+ per SPEC §14.
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        # promote_to: production  # uncomment for staged rollout

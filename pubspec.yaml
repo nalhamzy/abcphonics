@@ -1,0 +1,42 @@
+name: abcphonics
+description: "ABC Phonics: Letter Sounds — tap, hear, trace, match. Ages 3-6."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Local storage (local-first, no Firebase)
+  shared_preferences: ^2.3.3
+
+  # Monetisation — single non-consumable IAP, direct (no RevenueCat)
+  in_app_purchase: ^3.2.0
+
+  # Text-to-speech — letter sounds, works offline via device TTS engine
+  flutter_tts: ^4.2.0
+
+  # Data model equality
+  equatable: ^2.0.5
+
+  # App version display in SettingsScreen
+  package_info_plus: ^8.1.0
+
+  # Cross-promo App Store links
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
