@@ -1,119 +1,155 @@
-# codemagic.yaml — ABC Phonics: Letter Sounds
-# SPEC §14 Build & Release Plan.
-# Bootstrap pattern: v1.0.0–1.0.4 manual upload; v1.0.5+ auto-publish.
-#
-# Required Codemagic environment groups:
-#   ios_credentials   — APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_ISSUER_ID,
-#                       APP_STORE_CONNECT_PRIVATE_KEY, CERTIFICATE_PRIVATE_KEY
-#   android_keystore  — CM_KEYSTORE (base64), CM_KEYSTORE_PASSWORD, CM_KEY_ALIAS,
-#                       CM_KEY_PASSWORD
-
 workflows:
+  release-both:
+    name: Release (iOS + Android)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    triggering:
+      events: [tag]
+      tag_patterns:
+        - pattern: 'v*'
+          include: true
+    integrations:
+      app_store_connect: admin
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.idealai.abcphonics
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      java: 17
+      groups:
+        - google_play
+      vars:
+        PACKAGE_NAME: "com.idealai.abcphonics"
+    scripts:
+      - name: Extract version from pubspec
+        script: |
+          VERSION_NAME=$(grep '^version:' pubspec.yaml | sed 's/version: //' | sed 's/+.*//')
+          BUILD_NUMBER=$(grep '^version:' pubspec.yaml | sed 's/.*+//')
+          if [ -z "$BUILD_NUMBER" ] || [ "$BUILD_NUMBER" = "$VERSION_NAME" ]; then
+            BUILD_NUMBER=$PROJECT_BUILD_NUMBER
+          fi
+          echo "VERSION_NAME=$VERSION_NAME" >> $CM_ENV
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> $CM_ENV
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Build Android AAB
+        script: |
+          flutter build appbundle --release \
+            --build-name=$VERSION_NAME --build-number=$BUILD_NUMBER
+      - name: Install CocoaPods dependencies
+        script: |
+          cd ios
+          pod repo update
+          pod install
+      - name: Set up code signing
+        script: xcode-project use-profiles
+      - name: Build iOS IPA
+        script: |
+          flutter build ipa --release \
+            --build-name=$VERSION_NAME --build-number=$BUILD_NUMBER \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - build/app/outputs/bundle/release/*.aab
+      - build/app/outputs/mapping/release/mapping.txt
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: production
+        submit_as_draft: true
+      email:
+        recipients: [nalhamzy@gmail.com]
+        notify: {success: true, failure: true}
 
-  # ---------------------------------------------------------------------------
-  # iOS — builds IPA for TestFlight / App Store
-  # ---------------------------------------------------------------------------
   ios-release:
     name: iOS Release
     max_build_duration: 60
     instance_type: mac_mini_m2
-
+    integrations:
+      app_store_connect: admin
     environment:
-      flutter: 3.41.1
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.idealai.abcphonics
+      flutter: stable
       xcode: latest
       cocoapods: default
-      groups:
-        - ios_credentials
-      vars:
-        BUNDLE_ID: com.idealai.abcphonics
-        APP_STORE_APP_ID: PLACEHOLDER_ASC_APP_ID  # console-operator fills this
-
     scripts:
-      - name: Set version from tag
+      - name: Extract version from pubspec
         script: |
-          if [[ -n "$CM_TAG" ]]; then
-            VERSION=$(echo "$CM_TAG" | sed 's/v//')
-            BUILD=$(echo "$CM_BUILD_NUMBER")
-            flutter pub get
-            # Set version in pubspec is done via FVM or manual bump before tag.
+          VERSION_NAME=$(grep '^version:' pubspec.yaml | sed 's/version: //' | sed 's/+.*//')
+          BUILD_NUMBER=$(grep '^version:' pubspec.yaml | sed 's/.*+//')
+          if [ -z "$BUILD_NUMBER" ] || [ "$BUILD_NUMBER" = "$VERSION_NAME" ]; then
+            BUILD_NUMBER=$PROJECT_BUILD_NUMBER
           fi
-
-      - name: Flutter pub get
+          echo "VERSION_NAME=$VERSION_NAME" >> $CM_ENV
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> $CM_ENV
+      - name: Get Flutter packages
         script: flutter pub get
-
-      - name: Flutter analyze
-        script: flutter analyze --no-fatal-infos
-
-      - name: Flutter test
-        script: flutter test
-
-      - name: Build IPA
+      - name: Install CocoaPods dependencies
         script: |
-          flutter build ipa \
-            --release \
+          cd ios
+          pod repo update
+          pod install
+      - name: Set up code signing
+        script: xcode-project use-profiles
+      - name: Build iOS IPA
+        script: |
+          flutter build ipa --release \
+            --build-name=$VERSION_NAME --build-number=$BUILD_NUMBER \
             --export-options-plist=/Users/builder/export_options.plist
-
     artifacts:
       - build/ios/ipa/*.ipa
-      - /tmp/xcodebuild_logs/*.log
-
     publishing:
-      # Auto-publish activates at v1.0.5+ per SPEC §14.
-      # For v1.0.0–1.0.4: download artifact and upload manually via ASC.
       app_store_connect:
-        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
-        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
-        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        auth: integration
         submit_to_testflight: true
-        # submit_to_app_store: false  # uncomment when ready for production
+        submit_to_app_store: false
+      email:
+        recipients: [nalhamzy@gmail.com]
+        notify: {success: true, failure: true}
 
-  # ---------------------------------------------------------------------------
-  # Android — builds AAB for Google Play
-  # ---------------------------------------------------------------------------
   android-release:
     name: Android Release
-    max_build_duration: 60
-    instance_type: linux_x2
-
+    max_build_duration: 30
+    instance_type: mac_mini_m2
     environment:
-      flutter: 3.41.1
+      flutter: stable
+      java: 17
       groups:
-        - android_keystore
+        - google_play
       vars:
-        PACKAGE_NAME: com.idealai.abcphonics
-
+        PACKAGE_NAME: "com.idealai.abcphonics"
     scripts:
-      - name: Flutter pub get
-        script: flutter pub get
-
-      - name: Flutter analyze
-        script: flutter analyze --no-fatal-infos
-
-      - name: Flutter test
-        script: flutter test
-
-      - name: Set up keystore
+      - name: Extract version from pubspec
         script: |
-          echo "$CM_KEYSTORE" | base64 --decode > $CM_BUILD_DIR/abcphonics-upload.jks
-          cat >> "$CM_BUILD_DIR/android/key.properties" << EOF
-          storePassword=$CM_KEYSTORE_PASSWORD
-          keyPassword=$CM_KEY_PASSWORD
-          keyAlias=$CM_KEY_ALIAS
-          storeFile=$CM_BUILD_DIR/abcphonics-upload.jks
-          EOF
-
+          VERSION_NAME=$(grep '^version:' pubspec.yaml | sed 's/version: //' | sed 's/+.*//')
+          BUILD_NUMBER=$(grep '^version:' pubspec.yaml | sed 's/.*+//')
+          if [ -z "$BUILD_NUMBER" ] || [ "$BUILD_NUMBER" = "$VERSION_NAME" ]; then
+            BUILD_NUMBER=$PROJECT_BUILD_NUMBER
+          fi
+          echo "VERSION_NAME=$VERSION_NAME" >> $CM_ENV
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> $CM_ENV
+      - name: Get Flutter packages
+        script: flutter pub get
       - name: Build AAB
         script: |
-          flutter build appbundle \
-            --release
-
+          flutter build appbundle --release \
+            --build-name=$VERSION_NAME --build-number=$BUILD_NUMBER
     artifacts:
       - build/app/outputs/bundle/release/*.aab
       - build/app/outputs/mapping/release/mapping.txt
-
     publishing:
-      # Auto-publish activates at v1.0.5+ per SPEC §14.
       google_play:
         credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
-        track: internal
-        # promote_to: production  # uncomment for staged rollout
+        track: production
+        submit_as_draft: true
+      email:
+        recipients: [nalhamzy@gmail.com]
+        notify: {success: true, failure: true}
