@@ -1,0 +1,195 @@
+{
+  "format": 1,
+  "lang": "en",
+  "version": 1,
+  "track": {
+    "id": "survival",
+    "slug": "survival",
+    "icon": "survival",
+    "sort": 0,
+    "is_free": true,
+    "title": "Survival basics",
+    "description": null
+  },
+  "phrases": [
+    {
+      "id": "ph_0001",
+      "arabic": "السلام عليكم",
+      "latin": "as-salaamu alaykum",
+      "gender_form": "neutral",
+      "category": "polite",
+      "tags": [],
+      "translation": "Peace be upon you (hello)",
+      "pronunciation": "as-salaamu alaykum",
+      "note": "Say this first to everyone, every time. The reply is always \"wa alaykum as-salaam\".",
+      "audio": {}
+    },
+    {
+      "id": "ph_0002",
+      "arabic": "وعليكم السلام",
+      "latin": "wa alaykum as-salaam",
+      "gender_form": "neutral",
+      "category": "polite",
+      "tags": [],
+      "translation": "And peace be upon you (reply to hello)",
+      "pronunciation": "wa alaykum as-salaam",
+      "note": null,
+      "audio": {}
+    },
+    {
+      "id": "ph_0003",
+      "arabic": "شلونك؟",
+      "latin": "shlonak?",
+      "gender_form": "m",
+      "category": "polite",
+      "tags": [],
+      "translation": "How are you? (to a man)",
+      "pronunciation": "shlonak?",
+      "note": null,
+      "audio": {}
+    },
+    {
+      "id": "ph_0004",
+      "arabic": "زين، الحمد لله",
+      "latin": "zain, al-hamdu lillah",
+      "gender_form": "neutral",
+      "category": "polite",
+      "tags": [],
+      "translation": "Good, praise God",
+      "pronunciation": "zain, al-hamdu lillah",
+      "note": null,
+      "audio": {}
+    },
+    {
+      "id": "ph_0005",
+      "arabic": "شكراً",
+      "latin": "shukran",
+      "gender_form": "neutral",
+      "category": "polite",
+      "tags": [],
+      "translation": "Thank you",
+      "pronunciation": "shukran",
+      "note": null,
+      "audio": {}
+    }
+  ],
+  "lessons": [
+    {
+      "id": "sv_01",
+      "sort": 1,
+      "is_free": true,
+      "scene_image": null,
+      "title": "Greetings",
+      "situation": "You meet your supervisor in the morning.",
+      "steps": [
+        {
+          "id": "sv_01_s1",
+          "sort": 1,
+          "type": "listen_intro",
+          "payload": {
+            "lines": [
+              {
+                "speaker": "other",
+                "phrase_id": "ph_0001"
+              },
+              {
+                "speaker": "you",
+                "phrase_id": "ph_0002"
+              },
+              {
+                "speaker": "other",
+                "phrase_id": "ph_0003"
+              },
+              {
+                "speaker": "you",
+                "phrase_id": "ph_0004"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sv_01_s2",
+          "sort": 2,
+          "type": "listen_choose_meaning",
+          "payload": {
+            "phrase_id": "ph_0003",
+            "distractor_ids": [
+              "ph_0001",
+              "ph_0005"
+            ]
+          }
+        },
+        {
+          "id": "sv_01_s3",
+          "sort": 3,
+          "type": "speak",
+          "payload": {
+            "phrase_id": "ph_0001"
+          }
+        },
+        {
+          "id": "sv_01_s4",
+          "sort": 4,
+          "type": "listen_choose_reply",
+          "payload": {
+            "prompt_phrase_id": "ph_0001",
+            "reply_phrase_id": "ph_0002",
+            "distractor_ids": [
+              "ph_0005",
+              "ph_0003"
+            ]
+          }
+        },
+        {
+          "id": "sv_01_s5",
+          "sort": 5,
+          "type": "build_phrase",
+          "payload": {
+            "phrase_id": "ph_0002"
+          }
+        },
+        {
+          "id": "sv_01_s6",
+          "sort": 6,
+          "type": "culture_tip",
+          "payload": {
+            "phrase_id": "ph_0001"
+          }
+        },
+        {
+          "id": "sv_01_s7",
+          "sort": 7,
+          "type": "speak",
+          "payload": {
+            "phrase_id": "ph_0004"
+          }
+        },
+        {
+          "id": "sv_01_s8",
+          "sort": 8,
+          "type": "roleplay",
+          "payload": {
+            "lines": [
+              {
+                "speaker": "other",
+                "phrase_id": "ph_0001"
+              },
+              {
+                "speaker": "you",
+                "phrase_id": "ph_0002"
+              },
+              {
+                "speaker": "other",
+                "phrase_id": "ph_0003"
+              },
+              {
+                "speaker": "you",
+                "phrase_id": "ph_0004"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

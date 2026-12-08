@@ -1,0 +1,386 @@
+{
+  "@@locale": "en",
+  "appName": "Yalla Khaleeji",
+  "@appName": {
+    "description": "App name."
+  },
+  "actionContinue": "Continue",
+  "@actionContinue": {
+    "description": "Primary button: go to the next screen or step."
+  },
+  "actionStart": "Start",
+  "@actionStart": {
+    "description": "Button: start a lesson."
+  },
+  "actionDone": "Done",
+  "@actionDone": {
+    "description": "Button: close a finished flow."
+  },
+  "actionCheck": "Check",
+  "@actionCheck": {
+    "description": "Button: check an answer."
+  },
+  "actionTryAgain": "Try again",
+  "@actionTryAgain": {
+    "description": "Button: retry after a wrong answer."
+  },
+  "onbLanguageTitle": "Choose your language",
+  "@onbLanguageTitle": {
+    "description": "Onboarding step 1 title."
+  },
+  "onbJobTitle": "What is your job?",
+  "@onbJobTitle": {
+    "description": "Onboarding step 2 title."
+  },
+  "onbCountryTitle": "Where do you work?",
+  "@onbCountryTitle": {
+    "description": "Onboarding step 3 title."
+  },
+  "onbFirstPhraseTitle": "Your first phrase",
+  "@onbFirstPhraseTitle": {
+    "description": "Onboarding step 4 title."
+  },
+  "onbFirstPhraseHint": "Listen, then say it out loud.",
+  "@onbFirstPhraseHint": {
+    "description": "Instruction under the first phrase."
+  },
+  "onbReminderTitle": "When should we remind you?",
+  "@onbReminderTitle": {
+    "description": "Onboarding step 5 title."
+  },
+  "onbReminderBody": "One short lesson a day. We remind you once, never more.",
+  "@onbReminderBody": {
+    "description": "Explains the daily reminder."
+  },
+  "reminderTimeLabel": "Reminder time",
+  "@reminderTimeLabel": {
+    "description": "Label for the reminder time picker."
+  },
+  "jobDriver": "Driver",
+  "@jobDriver": {
+    "description": "Job."
+  },
+  "jobConstruction": "Construction",
+  "@jobConstruction": {
+    "description": "Job."
+  },
+  "jobDomestic": "Domestic worker",
+  "@jobDomestic": {
+    "description": "Job."
+  },
+  "jobShop": "Shop / Restaurant",
+  "@jobShop": {
+    "description": "Job."
+  },
+  "jobOther": "Other",
+  "@jobOther": {
+    "description": "Job: none of the listed ones."
+  },
+  "countryOm": "Oman",
+  "@countryOm": {
+    "description": "Country."
+  },
+  "countrySa": "Saudi Arabia",
+  "@countrySa": {
+    "description": "Country."
+  },
+  "countryAe": "UAE",
+  "@countryAe": {
+    "description": "Country."
+  },
+  "countryKw": "Kuwait",
+  "@countryKw": {
+    "description": "Country."
+  },
+  "countryQa": "Qatar",
+  "@countryQa": {
+    "description": "Country."
+  },
+  "countryBh": "Bahrain",
+  "@countryBh": {
+    "description": "Country."
+  },
+  "countryNotYet": "Not yet, going soon",
+  "@countryNotYet": {
+    "description": "Country option for a learner who has not travelled yet."
+  },
+  "tabHome": "Home",
+  "@tabHome": {
+    "description": "Bottom tab."
+  },
+  "tabLearn": "Learn",
+  "@tabLearn": {
+    "description": "Bottom tab."
+  },
+  "tabSayIt": "Say it",
+  "@tabSayIt": {
+    "description": "Bottom tab for the Say it for me translator."
+  },
+  "tabPhrasebook": "Phrasebook",
+  "@tabPhrasebook": {
+    "description": "Bottom tab."
+  },
+  "tabProfile": "Profile",
+  "@tabProfile": {
+    "description": "Bottom tab."
+  },
+  "homeStreak": "{count, plural, =0{Start your streak today} =1{1 day streak} other{{count} day streak}}",
+  "@homeStreak": {
+    "description": "Streak card on Home.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGoalDone": "Today's goal is done",
+  "@homeGoalDone": {
+    "description": "Streak card, goal met."
+  },
+  "homeGoalTodo": "Today's goal: 1 lesson",
+  "@homeGoalTodo": {
+    "description": "Streak card, goal not met yet."
+  },
+  "homeTodaysLesson": "Today's lesson",
+  "@homeTodaysLesson": {
+    "description": "Card title on Home."
+  },
+  "homeAllDone": "You finished every lesson. Well done!",
+  "@homeAllDone": {
+    "description": "Shown on Home when no lesson is left."
+  },
+  "sayItForMe": "Say it for me",
+  "@sayItForMe": {
+    "description": "Name of the translator feature."
+  },
+  "sayItNeedsInternet": "Say it for me needs an internet connection.",
+  "@sayItNeedsInternet": {
+    "description": "Say it tab when the service cannot be reached."
+  },
+  "learnLessonNumber": "Lesson {number}",
+  "@learnLessonNumber": {
+    "description": "Lesson number in the track list.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonLocked": "Finish the lesson before this one first",
+  "@lessonLocked": {
+    "description": "Shown when a lesson is locked by progress."
+  },
+  "lessonNeedsUpgrade": "Unlock to open this lesson",
+  "@lessonNeedsUpgrade": {
+    "description": "Shown on a paywalled lesson."
+  },
+  "phrasebookSearch": "Search phrases",
+  "@phrasebookSearch": {
+    "description": "Search field hint."
+  },
+  "phrasebookEmpty": "No phrases found",
+  "@phrasebookEmpty": {
+    "description": "Empty search result."
+  },
+  "categoryEmergency": "Emergency",
+  "@categoryEmergency": {
+    "description": "Phrasebook category."
+  },
+  "categoryPolice": "Police and ID",
+  "@categoryPolice": {
+    "description": "Phrasebook category."
+  },
+  "categoryHospital": "Hospital and pharmacy",
+  "@categoryHospital": {
+    "description": "Phrasebook category."
+  },
+  "categorySalary": "Salary and bank",
+  "@categorySalary": {
+    "description": "Phrasebook category."
+  },
+  "categoryHousing": "Housing",
+  "@categoryHousing": {
+    "description": "Phrasebook category."
+  },
+  "categoryTransport": "Transport",
+  "@categoryTransport": {
+    "description": "Phrasebook category."
+  },
+  "categoryPhone": "Phone and SIM",
+  "@categoryPhone": {
+    "description": "Phrasebook category."
+  },
+  "categoryNumbers": "Numbers and money",
+  "@categoryNumbers": {
+    "description": "Phrasebook category."
+  },
+  "categoryShopping": "Shopping",
+  "@categoryShopping": {
+    "description": "Phrasebook category."
+  },
+  "categoryPolite": "Polite phrases",
+  "@categoryPolite": {
+    "description": "Phrasebook category."
+  },
+  "play": "Play",
+  "@play": {
+    "description": "Screen-reader label of the play button."
+  },
+  "playSlow": "Play slowly",
+  "@playSlow": {
+    "description": "Screen-reader label of the slow-play button."
+  },
+  "audioNotAvailable": "No recording yet",
+  "@audioNotAvailable": {
+    "description": "Screen-reader label when a phrase has no audio."
+  },
+  "showArabic": "Show Arabic writing",
+  "@showArabic": {
+    "description": "Toggle: show Arabic script under the pronunciation."
+  },
+  "speakerYou": "You",
+  "@speakerYou": {
+    "description": "Dialogue speaker label: the learner."
+  },
+  "speakerOther": "Other person",
+  "@speakerOther": {
+    "description": "Dialogue speaker label: the other side."
+  },
+  "stepListenTitle": "Listen",
+  "@stepListenTitle": {
+    "description": "Step title: listen_intro."
+  },
+  "stepChooseMeaningTitle": "What does it mean?",
+  "@stepChooseMeaningTitle": {
+    "description": "Step title: listen_choose_meaning."
+  },
+  "stepChooseReplyTitle": "Choose the reply",
+  "@stepChooseReplyTitle": {
+    "description": "Step title: listen_choose_reply."
+  },
+  "stepSpeakTitle": "Say it out loud",
+  "@stepSpeakTitle": {
+    "description": "Step title: speak."
+  },
+  "stepBuildTitle": "Put the words in order",
+  "@stepBuildTitle": {
+    "description": "Step title: build_phrase."
+  },
+  "stepRoleplayTitle": "Your turn to talk",
+  "@stepRoleplayTitle": {
+    "description": "Step title: roleplay."
+  },
+  "stepTipTitle": "Good to know",
+  "@stepTipTitle": {
+    "description": "Step title: culture_tip."
+  },
+  "speakSaidIt": "I said it",
+  "@speakSaidIt": {
+    "description": "Self-rated speaking: the learner said the phrase."
+  },
+  "speakAgain": "Again",
+  "@speakAgain": {
+    "description": "Self-rated speaking: hear it again."
+  },
+  "answerCorrect": "Correct",
+  "@answerCorrect": {
+    "description": "Feedback after a right answer."
+  },
+  "answerWrong": "Not quite",
+  "@answerWrong": {
+    "description": "Feedback after a wrong answer."
+  },
+  "answerIs": "The answer is:",
+  "@answerIs": {
+    "description": "Label before the correct answer is shown."
+  },
+  "lessonExitTitle": "Leave this lesson?",
+  "@lessonExitTitle": {
+    "description": "Exit confirmation title."
+  },
+  "lessonExitBody": "Your place is saved. You can continue later.",
+  "@lessonExitBody": {
+    "description": "Exit confirmation body."
+  },
+  "lessonExitLeave": "Leave",
+  "@lessonExitLeave": {
+    "description": "Exit confirmation: leave."
+  },
+  "lessonExitStay": "Keep going",
+  "@lessonExitStay": {
+    "description": "Exit confirmation: stay."
+  },
+  "lessonFinishTitle": "Lesson finished",
+  "@lessonFinishTitle": {
+    "description": "Finish screen title."
+  },
+  "lessonFinishPhrases": "{count, plural, =1{1 phrase practised} other{{count} phrases practised}}",
+  "@lessonFinishPhrases": {
+    "description": "Finish screen: number of phrases in the lesson.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonProgressLabel": "Step {current} of {total}",
+  "@lessonProgressLabel": {
+    "description": "Screen-reader label of the lesson progress bar.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonClose": "Close lesson",
+  "@lessonClose": {
+    "description": "Screen-reader label of the lesson exit button."
+  },
+  "profileLanguage": "Language",
+  "@profileLanguage": {
+    "description": "Setting."
+  },
+  "profileJob": "Job",
+  "@profileJob": {
+    "description": "Setting."
+  },
+  "profileCountry": "Country",
+  "@profileCountry": {
+    "description": "Setting."
+  },
+  "profileUpgrade": "Upgrade",
+  "@profileUpgrade": {
+    "description": "Opens the paywall."
+  },
+  "paywallTitle": "Unlock everything",
+  "@paywallTitle": {
+    "description": "Paywall title."
+  },
+  "paywallLifetime": "Lifetime",
+  "@paywallLifetime": {
+    "description": "Product: one-time lifetime unlock."
+  },
+  "paywallLifetimeBody": "Pay once. All lessons, forever.",
+  "@paywallLifetimeBody": {
+    "description": "Lifetime product description."
+  },
+  "paywallWeek": "7-day pass",
+  "@paywallWeek": {
+    "description": "Product: 7-day pass."
+  },
+  "paywallWeekBody": "All lessons for 7 days. Does not renew.",
+  "@paywallWeekBody": {
+    "description": "7-day pass description."
+  },
+  "paywallUnavailable": "Buying is not available in this version yet.",
+  "@paywallUnavailable": {
+    "description": "Shown on the paywall until Play Billing is wired up (sprint 5)."
+  },
+  "closeLabel": "Close",
+  "@closeLabel": {
+    "description": "Screen-reader label of a close button."
+  }
+}

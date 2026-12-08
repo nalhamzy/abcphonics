@@ -1,0 +1,100 @@
+name: Yalla Khaleeji
+
+on:
+  push:
+    paths:
+      - 'yallakhaleeji/**'
+      - '.github/workflows/yallakhaleeji.yml'
+  pull_request:
+    paths:
+      - 'yallakhaleeji/**'
+      - '.github/workflows/yallakhaleeji.yml'
+
+concurrency:
+  group: yallakhaleeji-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: App (analyze, test, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: yallakhaleeji/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.2
+          cache: true
+      - run: flutter pub get
+      - name: Generated code is up to date
+        run: |
+          dart run build_runner build
+          flutter gen-l10n
+          git diff --exit-code -- lib
+      - run: flutter analyze
+      - run: flutter test
+      - name: Build release APKs
+        run: flutter build apk --release --split-per-abi
+      - name: APK size (SPEC §12 budget is 40 MB per ABI)
+        run: |
+          ls -l build/app/outputs/flutter-apk/*.apk
+          for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
+            size=$(stat -c %s "$apk")
+            if [ "$size" -gt $((40 * 1024 * 1024)) ]; then
+              echo "::error::$apk is $size bytes, over the 40 MB budget"
+              exit 1
+            fi
+          done
+
+  functions:
+    name: Edge Functions (Deno)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: yallakhaleeji/supabase/functions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno fmt --check
+      - run: deno lint
+      - run: deno check .
+      - run: deno test
+
+  database:
+    name: Schema and row-level security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: yallakhaleeji/supabase/tests/run.sh
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: postgres

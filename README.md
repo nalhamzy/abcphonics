@@ -15,3 +15,7 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+## Other projects in this repository
+
+- [`yallakhaleeji/`](yallakhaleeji/README.md) — Yalla Khaleeji: spoken Gulf Arabic for migrant workers (Flutter + Supabase). Separate app with its own spec, tests and CI.

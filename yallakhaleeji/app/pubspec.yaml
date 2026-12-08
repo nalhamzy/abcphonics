@@ -1,0 +1,64 @@
+name: yallakhaleeji
+description: "Yalla Khaleeji: spoken Gulf Arabic for migrant workers, in their own language."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.1.0
+  intl: ^0.20.3
+
+  # State and routing (SPEC §7)
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+
+  # Offline-first local database (SPEC §6, §7). sqlite3 v3 bundles SQLite itself.
+  drift: ^2.35.4
+  path_provider: ^2.1.6
+  path: ^1.9.1
+
+  # Small key-value settings (language, job, country, reminder time)
+  shared_preferences: ^2.5.6
+
+  # Phrase audio, incl. 0.75x slow mode (SPEC F3)
+  just_audio: ^0.10.6
+
+  # Backend: anonymous auth, sync, edge functions (SPEC §7)
+  supabase_flutter: ^2.18.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.35.3
+  build_runner: ^2.17.1
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/seed/
+
+  # Upstream Noto variable fonts (OFL, see assets/fonts/OFL.txt). SPEC §12 asks
+  # for glyph subsetting; do that at release time once the content set is final.
+  fonts:
+    - family: Noto Nastaliq Urdu
+      fonts:
+        - asset: assets/fonts/NotoNastaliqUrdu.ttf
+    - family: Noto Sans Devanagari
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari.ttf
+    - family: Noto Sans Bengali
+      fonts:
+        - asset: assets/fonts/NotoSansBengali.ttf
+    - family: Noto Naskh Arabic
+      fonts:
+        - asset: assets/fonts/NotoNaskhArabic.ttf
